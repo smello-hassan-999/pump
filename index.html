@@ -139,6 +139,17 @@
   .addrow{display:flex;gap:8px;padding:0 14px 12px}
   .addrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-family:inherit;font-size:14px}
   .nopart{margin:0 14px 12px;color:var(--muted);font-size:13px;line-height:1.7}
+  .rp{padding:0 14px 14px;font-size:13.5px;line-height:1.75}
+  .rp h3{margin:14px 0 4px;font-size:14.5px;color:var(--teal)}
+  .rp p{margin:4px 0}
+  .rp ul,.rp ol{margin:4px 0;padding-right:20px;padding-left:0}
+  .rp li{margin:3px 0}
+  .rmeta{font-size:12px;color:var(--muted)}
+  .rt{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0}
+  .rt th,.rt td{border:1px solid var(--line);padding:5px 8px;text-align:center}
+  .rt th{background:#fafbfa}.rt td:first-child{text-align:right}
+  .rt .hot{background:var(--amber-soft);font-weight:800}
+  .rnote{font-size:11.5px;color:var(--muted)}
   .eqnote{margin:0 14px 12px;font-size:12px;color:#7c3a06;background:var(--amber-soft);border-radius:10px;padding:8px 10px;line-height:1.6}
 </style>
 </head>
@@ -171,6 +182,7 @@
   <a href="#b2">٢ الكورس</a>
   <a href="#b3">٣ التمرين</a>
   <a href="#b4">٤ سجل العطل</a>
+  <a href="#b5" id="navB5" class="hidden">٥ تقرير</a>
 </div>
 
 <div class="wrap">
@@ -243,6 +255,12 @@
       <button class="btn ghost" id="copyFaults">انسخ السجل</button>
     </div>
     <div id="faultsWrap"></div>
+  </section>
+
+  <section class="block hidden" id="b5">
+    <div class="bhead"><div class="bnum">٥</div><h2 id="repTitle">تقرير</h2></div>
+    <div id="repBody"></div>
+    <div class="field"><label>ملاحظاتي على التقرير</label><textarea id="repNote" rows="3" placeholder="اكتب ملاحظاتك هنا"></textarea></div>
   </section>
 
   <div class="foot">
@@ -325,7 +343,7 @@ function toast(msg){
 }
 function hasData(id){
   const e=S.eqs[id]; if(!e) return false;
-  return Object.keys(e.know).length||Object.keys(e.topics).some(k=>e.topics[k])||e.faults.length||(e.myParts&&e.myParts.length)||(e.myTopics&&e.myTopics.length)||(e.stopped||'').trim()||e.checks.some(c=>(c||'').trim());
+  return Object.keys(e.know).length||Object.keys(e.topics).some(k=>e.topics[k])||e.faults.length||(e.myParts&&e.myParts.length)||(e.myTopics&&e.myTopics.length)||(e.repNote||'').trim()||(e.stopped||'').trim()||e.checks.some(c=>(c||'').trim());
 }
 
 /* ---------- navigation ---------- */
@@ -578,7 +596,21 @@ $('resetEq').onclick=()=>{
 };
 $('fDate').value=new Date().toISOString().slice(0,10);
 
-function renderAll(){ renderNav(); renderHead(); renderParts(); renderTopics(); renderLinks(); renderInputs(); renderFaults(); paintTimer(); window.scrollTo(0,0); }
+
+/* ---------- تقارير على معدات معينة (خارج الأربع بلوكات) ---------- */
+const REPORTS = {
+  'Acid|FA-01': {title:'تقرير اهتزازات FA-01 (البلور الرئيسي)', html: "<div class=\"rp\">\n<div class=\"rmeta\">تقرير IES لقياس وتحليل الاهتزازات. زيارة 23/11/2026. سرعة 2993 لفة/دقيقة. البلور الرئيسي Main Air Blower (اسمه في التقرير FAN 01)</div>\n\n<h3>القراءات (µm قمة لقمة، من التقرير)</h3>\n<table class=\"rt\">\n<tr><th>الموضع</th><th>X</th><th>Y</th></tr>\n<tr><td>البلي 1 (FDS)</td><td>31.91</td><td>39.5</td></tr>\n<tr><td>البلي 2 (FNDS) حمل أقل</td><td>47.35</td><td>41.10</td></tr>\n<tr><td>البلي 2 حمل أوسط</td><td>71.84</td><td>60.89</td></tr>\n<tr><td>البلي 2 أعلى حمل</td><td class=\"hot\">81.89</td><td class=\"hot\">70.07</td></tr>\n</table>\n<p>في البلي 2 القراءة طلعت <b>+73% في X</b> و<b>+70% في Y</b> مع زيادة الحمل. البلي 1 قراءة واحدة بس.</p>\n\n<h3>حدود ISO 7919-3 عند 2993 لفة</h3>\n<p>اتحسبت من معادلات المواصفة (4800 و9000 و13200 ÷ جذر السرعة) وبتطابق الرسم اللي في آخر التقرير:</p>\n<p dir=\"ltr\" style=\"text-align:center\"><b>A/B ≈ 88</b> &nbsp;|&nbsp; B/C ≈ 164 &nbsp;|&nbsp; C/D ≈ 241 µm</p>\n<p>\nأعلى قراءة في التقرير (81.89) تحت حد A/B بحوالي 7%. بس الـ true pk-pk المكتوب على شكل الموجة لأعلى حمل هو 93.94 µm في X و86.56 في Y، يعني X عدّى 88 على الموجة. القياس اللي بتستخدمه المواصفة يتأكد مع شركة الفحص.</p>\n\n<h3>اللي التقرير قاله واللي البيانات بتقوله</h3>\n<ul>\n<li>التقرير: \"مقبول\" (Satisfactory) حسب ISO، والتوصية: راجع ظروف التشغيل والحمل ومعايرة الجيتس، وكمّل مراقبة.</li>\n<li>البيانات: زيادة واضحة مع الحمل في البلي 2. تعريف التقرير نفسه لـ\"Unsatisfactory\" هو تغيّر في حالة الماكينة تحت حد الإنذار ومحتاجة انتباه، وده قريب من الصورة هنا. ده رأيي أنا مش حكم التقرير.</li>\n<li>شكل الموجة قريب من جيب الموجة بتردد حوالي 50 هرتز (= لفة الماكينة 1X)، وCrest Factor من 1.61 لحد 2.10 (في البلي 1 حوالي 1.85). المدار في البلي 2 كبير ومستدير تقريبًا، وفي البلي 1 مستطيل غير منتظم.</li>\n<li>ده كله يميل لاهتزاز 1X (اختلال اتزان أو ما يشبهه) أكتر من عيب في البلي، لكن <b>التقرير مفيهوش FFT ولا طور (phase)</b> ومفيهوش قيم الحمل، فالتشخيص احتمال مش أكيد.</li>\n</ul>\n\n<h3>الأسباب المحتملة (مرتبة، تحليل مش من التقرير)</h3>\n<ol>\n<li><b>ترسبات أو تلوث على الريشة:</b> الزيادة مع الحمل/التدفق تناسبها.</li>\n<li><b>اختلال اتزان ميكانيكي:</b> فقد جزء أو تآكل. لوحده عادةً مبيتغيرش مع الحمل.</li>\n<li><b>عدم محاذاة على الساخن</b> أو حركة حرارية.</li>\n<li><b>قرب من تردد رنين</b> (resonance) لهيكل أو أساس.</li>\n</ol>\n\n<h3>إجراءات مقترحة (تتنفذ بإجراءات المصنع والمهندسين المسؤولين)</h3>\n<ul>\n<li>إعادة القياس على <b>نفس الحمل</b> مع FFT وطور (phase).</li>\n<li>فحص الريشة ونضافتها وقت أول فرصة إيقاف.</li>\n<li>لو اتأكد اختلال الاتزان: عمل balancing.</li>\n<li>فحص المحاذاة على الساخن والأساس والمسامير.</li>\n<li>Slow-roll وcoast-down (Bode) لمعرفة الرنين.</li>\n<li>اقتراح حدود: <b>إنذار عند 88 µm</b> وتدخل قبل 100 µm.</li>\n</ul>\n<p class=\"rnote\">مصدر الأرقام: تقرير IES (10 صفحات). التحليل والترتيب والاقتراحات تقدير مني للدراسة، مش بديل لرأي شركة الفحص.</p>\n</div>\n"}
+};
+function renderReport(){
+  const r=REPORTS[S.cur];
+  $('b5').classList.toggle('hidden',!r); $('navB5').classList.toggle('hidden',!r);
+  if(!r) return;
+  $('repTitle').textContent=r.title; $('repBody').innerHTML=r.html;
+  $('repNote').value=eqData().repNote||'';
+}
+$('repNote').addEventListener('input',()=>{ eqData().repNote=$('repNote').value; save(); });
+
+function renderAll(){ renderNav(); renderHead(); renderParts(); renderTopics(); renderLinks(); renderInputs(); renderFaults(); renderReport(); paintTimer(); window.scrollTo(0,0); }
 renderAll();
 save();
 </script>
