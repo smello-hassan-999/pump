@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<title>شيت الطلمبات - حسن</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>شيت الطلمبات</title>
 <style>
   :root{
     --bg:#f5f6f4; --card:#ffffff; --ink:#141a18; --muted:#6b7671;
@@ -116,6 +118,8 @@
     opacity:0;pointer-events:none;transition:.25s;z-index:60;
   }
   .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  .caveat{margin:12px 0 0;background:var(--amber-soft);border:1px solid #efd6b4;color:#7c3a06;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.7}
+  .caveat b{display:block;color:#8a3d05;font-size:13px;margin-bottom:2px}
   .note{font-size:11.5px;color:var(--muted);text-align:center;padding:0 14px 6px;line-height:1.6}
 </style>
 </head>
@@ -123,16 +127,23 @@
 <header class="top">
   <div class="wrap">
     <h1>شيت الطلمبات</h1>
-    <p>ساعة واحدة على الطلمبة P-05 / P-06 · شيت خاص بحسن</p>
+    <p>ساعة واحدة على الطلمبة P-05 / P-06 · مذكرة دراسة شخصية</p>
     <div class="hbar" id="hbar"><i></i><i></i><i></i><i></i></div>
   </div>
 </header>
 
 
+<div class="wrap">
+  <div class="caveat">
+    <b>الشيت ده مذكرة دراسة شخصية، مش إجراء تشغيل.</b>
+    أي عطل حقيقي بيتعالج بإجراءات المصنع المعتمدة والتصاريح وبمعرفة المهندسين المصرح لهم.
+  </div>
+</div>
+
 <div class="wrap navchips">
   <a href="#b1">١ الأجزاء</a>
   <a href="#b2">٢ الكورس</a>
-  <a href="#b3">٣ التشخيص</a>
+  <a href="#b3">٣ التمرين</a>
   <a href="#b4">٤ سجل العطل</a>
 </div>
 
@@ -199,10 +210,10 @@
   <section class="block" id="b3">
     <div class="bhead">
       <div class="bnum">٣</div>
-      <h2>لو الطلمبة عطلت بكرة</h2>
+      <h2>تمرين: لو الطلمبة عطلت بكرة</h2>
       <button class="btn sm ghost tstart" data-n="3">شغّل</button><span class="mins">15 دقيقة</span>
     </div>
-    <p class="hint">افتح شيت P-26 / P-27 واسأل نفسك: <b>أول 3 حاجات هشيك عليها إيه؟</b> اكتبهم بكلامك.</p>
+    <p class="hint"><b>تمرين على الورق</b>، مش تعليمات تنفيذ. افتح شيت P-26 / P-27 واكتب بكلامك أول 3 حاجات هتشيك عليها في التمرين. لو حصل عطل حقيقي، الشغل بيمشي على إجراءات المصنع والتصاريح والمهندس المسؤول، مش على الشيت ده.</p>
     <div class="three">
       <div class="f"><span>١</span><input id="c0" type="text" placeholder="أول حاجة"></div>
       <div class="f"><span>٢</span><input id="c1" type="text" placeholder="تاني حاجة"></div>
@@ -280,7 +291,7 @@ const PARTS = [{"title": "الهيكل والتثبيت", "intro": "الأجزا
 const BLOCKS = [
   {n:1, name:'الجزء الأول: الأجزاء', mins:10},
   {n:2, name:'الجزء التاني: الكورس', mins:25},
-  {n:3, name:'الجزء التالت: التشخيص', mins:15},
+  {n:3, name:'الجزء التالت: تمرين مكتبي', mins:15},
   {n:4, name:'الجزء الرابع: سجل العطل', mins:10}
 ];
 
@@ -498,7 +509,7 @@ $('copySummary').addEventListener('click', ()=>{
   if(unk.length) lines.push(unk.map(x=>'  - '+x.p.en+' ('+x.p.ar+')').join('\n'));
   lines.push('٢ الكورس: '+tDone+' من '+TOPICS.length+' مواضيع'+(S.stopped?(' | وقفت عند: '+S.stopped):''));
   const checks = S.checks.filter(x=>x.trim());
-  lines.push('٣ أول 3 حاجات هشيك عليها:');
+  lines.push('٣ تمرين: أول 3 حاجات هشيك عليها (على الورق):');
   lines.push(checks.length? checks.map((c,i)=>'  '+(i+1)+') '+c).join('\n') : '  (فاضي)');
   lines.push('٤ سجل الأعطال: '+S.faults.length);
   S.faults.forEach(f=>{
