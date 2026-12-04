@@ -121,23 +121,49 @@
   .caveat{margin:12px 0 0;background:var(--amber-soft);border:1px solid #efd6b4;color:#7c3a06;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.7}
   .caveat b{display:block;color:#8a3d05;font-size:13px;margin-bottom:2px}
   .note{font-size:11.5px;color:var(--muted);text-align:center;padding:0 14px 6px;line-height:1.6}
+
+  .eqnav{margin:12px 0 0}
+  .eqnav h5{margin:0 0 6px;font-size:12px;color:var(--muted);font-weight:700}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:8px 13px;font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer;min-height:38px;direction:ltr;position:relative}
+  .chip.ar{direction:rtl}
+  .chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .chip.has::after{content:"";position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:#f59e0b}
+  .chip.old{border-style:dashed;color:var(--amber)}
+  .chip.old.on{background:var(--amber);border-color:var(--amber);color:#fff}
+  .eqcard{margin:6px 0 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px}
+  .eqcard .big{font-size:20px;font-weight:800;direction:ltr}
+  .eqcard .sub{font-size:12.5px;color:var(--muted)}
+  .oldnote{margin:10px 0 0;background:#eef6ff;border:1px solid #cfe2fa;color:#1e3a5f;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.7}
+  .addrow{display:flex;gap:8px;padding:0 14px 12px}
+  .addrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-family:inherit;font-size:14px}
+  .nopart{margin:0 14px 12px;color:var(--muted);font-size:13px;line-height:1.7}
+  .eqnote{margin:0 14px 12px;font-size:12px;color:#7c3a06;background:var(--amber-soft);border-radius:10px;padding:8px 10px;line-height:1.6}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <h1>شيت الطلمبات</h1>
-    <p>ساعة واحدة على الطلمبة P-05 / P-06 · مذكرة دراسة شخصية</p>
+    <p id="subt">مذكرة دراسة شخصية · مقسومة بالمنطقة والمعدة</p>
     <div class="hbar" id="hbar"><i></i><i></i><i></i><i></i></div>
   </div>
 </header>
-
 
 <div class="wrap">
   <div class="caveat">
     <b>الشيت ده مذكرة دراسة شخصية، مش إجراء تشغيل.</b>
     أي عطل حقيقي بيتعالج بإجراءات المصنع المعتمدة والتصاريح وبمعرفة المهندسين المصرح لهم.
   </div>
+  <div class="eqnav">
+    <h5>المنطقة</h5>
+    <div class="chips" id="areaChips"></div>
+    <h5>المعدة</h5>
+    <div class="chips" id="eqChips"></div>
+  </div>
+  <div class="eqcard"><div><div class="big" id="eqBig"></div><div class="sub" id="eqSub"></div></div></div>
+  <div class="oldnote hidden" id="oldNote">ده اللي كتبته في الشيت القديم (قبل التقسيم بالمعدات). اتنسخ هنا زي ما هو، والنسخة الأصلية لسه محفوظة على تليفونك ومتلمستش. اللي هتكتبه من هنا ورايح بيتحفظ تحت كل معدة لوحدها.</div>
 </div>
 
 <div class="wrap navchips">
@@ -148,8 +174,6 @@
 </div>
 
 <div class="wrap">
-
-  <!-- BLOCK 1 -->
   <section class="block" id="b1">
     <div class="bhead">
       <div class="bnum">١</div>
@@ -159,13 +183,16 @@
     <p class="hint">اقرا اسم الجزء من غير ما تبص على الوظيفة. اسأل نفسك: <b>بيعمل إيه؟</b> لو مش عارف، دوس <b>مش عارف</b>.</p>
     <div class="stat" id="stat1"></div>
     <div class="brow">
-      <button class="btn sm ghost" id="hideAll">اخفي كل الوظايف</button>
+      <button class="btn sm ghost" id="hideAll">اعرض كل الوظايف</button>
       <button class="btn sm ghost" id="copyUnknown">انسخ اللي مش فاهمه</button>
     </div>
     <div id="partsWrap"></div>
+    <p class="hint" style="padding-top:6px"><b>أجزاء من عندك:</b> ضيف أي جزء في المعدة دي واكتب وظيفته بكلامك.</p>
+    <div class="addrow"><input id="npName" type="text" placeholder="اسم الجزء"><input id="npFn" type="text" placeholder="وظيفته (اختياري)"></div>
+    <div class="brow"><button class="btn sm primary" id="addPart">أضف جزء</button></div>
+    <div id="myPartsWrap"></div>
   </section>
 
-  <!-- BLOCK 2 -->
   <section class="block" id="b2">
     <div class="bhead">
       <div class="bnum">٢</div>
@@ -178,91 +205,39 @@
       <input id="stopped" type="text" placeholder="مثال: الدرس 4 - المحاذاة">
     </div>
     <div class="sec">
-      <div class="sechead">
-        <h3>مواضيع الكورس العربي</h3>
-        <p>علّم لما تحس إنك فهمت الموضوع</p>
-      </div>
+      <div class="sechead"><h3 id="topicsTitle">مواضيع الكورس</h3><p>علّم لما تحس إنك فهمت الموضوع</p></div>
       <div id="topicsWrap"></div>
     </div>
-    <div class="links">
-      <a class="link" href="https://eg-24.com/" target="_blank" rel="noopener">
-        <span class="arw">↗</span>
-        <span>كورس أكاديمية مصر 24 (عربي، 13 درس)
-          <small>eg-24.com</small>
-        </span>
-      </a>
-      <a class="link" href="https://www.youtube.com/watch?v=7LzjTBAKBL4" target="_blank" rel="noopener">
-        <span class="arw">↗</span>
-        <span>شرح مكونات الطلمبة وطريقة عملها (عربي)
-          <small>youtube.com</small>
-        </span>
-      </a>
-      <a class="link" href="https://www.youtube.com/watch?v=iPH_YT_5SvA" target="_blank" rel="noopener">
-        <span class="arw">↗</span>
-        <span>فك وتركيب طلمبة خطوة بخطوة (إنجليزي)
-          <small>youtube.com</small>
-        </span>
-      </a>
-    </div>
+    <div class="addrow"><input id="ntName" type="text" placeholder="موضوع من عندك"><button class="btn sm primary" id="addTopic">أضف</button></div>
+    <div class="links" id="courseLinks"></div>
   </section>
 
-  <!-- BLOCK 3 -->
   <section class="block" id="b3">
     <div class="bhead">
       <div class="bnum">٣</div>
-      <h2>تمرين: لو الطلمبة عطلت بكرة</h2>
+      <h2>تمرين: لو المعدة دي عطلت بكرة</h2>
       <button class="btn sm ghost tstart" data-n="3">شغّل</button><span class="mins">15 دقيقة</span>
     </div>
-    <p class="hint"><b>تمرين على الورق</b>، مش تعليمات تنفيذ. افتح شيت P-26 / P-27 واكتب بكلامك أول 3 حاجات هتشيك عليها في التمرين. لو حصل عطل حقيقي، الشغل بيمشي على إجراءات المصنع والتصاريح والمهندس المسؤول، مش على الشيت ده.</p>
+    <p class="hint"><b>تمرين على الورق</b>، مش تعليمات تنفيذ. اكتب بكلامك أول 3 حاجات هتشيك عليها في التمرين على المعدة دي. لو حصل عطل حقيقي، الشغل بيمشي على إجراءات المصنع والتصاريح والمهندس المسؤول، مش على الشيت ده.</p>
     <div class="three">
       <div class="f"><span>١</span><input id="c0" type="text" placeholder="أول حاجة"></div>
       <div class="f"><span>٢</span><input id="c1" type="text" placeholder="تاني حاجة"></div>
       <div class="f"><span>٣</span><input id="c2" type="text" placeholder="تالت حاجة"></div>
     </div>
-    <div class="links">
-      <a class="link" href="https://files.instinct.com/mmzdxnfvo5ny-blowdown-p-26-27" target="_blank" rel="noopener">
-        <span class="arw">↗</span>
-        <span>شيت مانيوال P-26 / P-27
-          <small>ملف التركيب والصيانة</small>
-        </span>
-      </a>
-      <a class="link" href="https://files.instinct.com/z3lk1bvnx72c-vas450-55" target="_blank" rel="noopener">
-        <span class="arw">↗</span>
-        <span>جدول أجزاء الطلمبة VAS450-55
-          <small>37 قطعة بالعربي والإنجليزي</small>
-        </span>
-      </a>
-    </div>
+    <div class="links" id="exLinks"></div>
   </section>
 
-  <!-- BLOCK 4 -->
   <section class="block" id="b4">
     <div class="bhead">
       <div class="bnum">٤</div>
       <h2>سجل عطل</h2>
       <button class="btn sm ghost tstart" data-n="4">شغّل</button><span class="mins">10 دقايق</span>
     </div>
-    <p class="hint">سجل عطل واحد شفته قبل كده: إيه حصل، السبب، واللي اتعمل.</p>
-    <div class="field">
-      <label>المعدة</label>
-      <input id="fEq" type="text" value="P-05">
-    </div>
-    <div class="field">
-      <label>التاريخ</label>
-      <input id="fDate" type="date">
-    </div>
-    <div class="field">
-      <label>العطل أو الملاحظة</label>
-      <textarea id="fProblem" rows="2" placeholder="مثال: اهتزاز جامد مع صوت طقطقة"></textarea>
-    </div>
-    <div class="field">
-      <label>السبب المحتمل</label>
-      <textarea id="fCause" rows="2" placeholder="مثال: محاذاة أو بلي"></textarea>
-    </div>
-    <div class="field">
-      <label>اللي اتعمل</label>
-      <textarea id="fAction" rows="2" placeholder="مثال: اتغير البلي واتعمل محاذاة"></textarea>
-    </div>
+    <p class="hint">سجل عطل واحد شفته قبل كده على <b id="faultEq"></b>: إيه حصل، السبب، واللي اتعمل.</p>
+    <div class="field"><label>التاريخ</label><input id="fDate" type="date"></div>
+    <div class="field"><label>العطل أو الملاحظة</label><textarea id="fProblem" rows="2" placeholder="مثال: اهتزاز جامد مع صوت طقطقة"></textarea></div>
+    <div class="field"><label>السبب المحتمل</label><textarea id="fCause" rows="2" placeholder="مثال: محاذاة أو بلي"></textarea></div>
+    <div class="field"><label>اللي اتعمل</label><textarea id="fAction" rows="2" placeholder="مثال: اتغير البلي واتعمل محاذاة"></textarea></div>
     <div class="brow">
       <button class="btn primary" id="addFault">أضف للسجل</button>
       <button class="btn ghost" id="copyFaults">انسخ السجل</button>
@@ -271,9 +246,9 @@
   </section>
 
   <div class="foot">
-    <button class="btn primary" id="copySummary">انسخ ملخص الساعة</button>
-    <button class="btn ghost" id="resetAll">ابدأ من جديد</button>
-    <p class="note">كل حاجة بتتسجل على تليفونك لوحده. الشيت ده مش مربوط بتطبيق المعدات ولا بشغل الفريق.</p>
+    <button class="btn primary" id="copySummary">انسخ ملخص المعدة دي</button>
+    <button class="btn ghost" id="resetEq">امسح اللي كتبته في المعدة دي بس</button>
+    <p class="note">كل حاجة بتتسجل على تليفونك لوحده، تحت كل معدة. الشيت ده مش مربوط بتطبيق المعدات ولا بشغل الفريق.</p>
   </div>
 </div>
 
@@ -282,280 +257,330 @@
   <div class="tlabel"><b id="tName">الجزء الأول: الأجزاء</b>اضغط ابدأ وذاكر</div>
   <button class="btn primary sm" id="timerBtn">ابدأ</button>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
 const PARTS = [{"title": "الهيكل والتثبيت", "intro": "الأجزاء اللي بتشيل الطلمبة والموتور وبتثبتها على القاعدة.", "parts": [{"no": "1", "en": "Motor support frame", "ar": "هيكل تثبيت الموتور", "mat": "ASTM A414 Grade B (صلب كربوني صفائح)", "fn": "الهيكل الأعلى اللي بيتركب عليه الموتور وبيوصله بباقي الطلمبة."}, {"no": "22", "en": "Baseplate", "ar": "الشاسيه / صفيحة القاعدة", "mat": "ASTM A240 UNS S31803 (دوبلكس ستانلس)", "fn": "الصفيحة اللي بتتثبت على الأرض أو فوق الحوض وبتشيل الطلمبة كلها."}, {"no": "102", "en": "Sump head", "ar": "غطاء الحوض / رأس الحوض", "mat": "30% chrome cast iron Gx100CrMo30-2", "fn": "بيقفل فوق الحوض (sump) وبتتعلق منه الطلمبة."}, {"no": "265", "en": "Inspection cover", "ar": "غطاء الفحص", "mat": "30% chrome cast iron Gx100CrMo30-2", "fn": "فتحة بتتفتح للمعاينة أو التنضيف من غير فك الطلمبة."}]}, {"title": "المحامل وبيت المحمل", "intro": "الجزء الجاف فوق، اللي بيمسك العمود ويشيل أحماله.", "parts": [{"no": "2", "en": "Bearing housing", "ar": "بيت المحمل", "mat": "ASTM A48 Class 35B (حديد زهر رمادي)", "fn": "الجسم اللي جواه المحملين وبيتحمل حمل العمود."}, {"no": "5", "en": "Bearing housing cover", "ar": "غطاء بيت المحمل", "mat": "ASTM A48 Class 35B (حديد زهر رمادي)", "fn": "بيقفل بيت المحمل ويحمي المحمل من التراب والرطوبة."}, {"no": "R1, R2", "en": "Bearing (2 pcs)", "ar": "رولمان بلي (محملين)", "mat": "النوع 7317BECB", "fn": "بيشيلوا العمود وبيستحملوا الحمل المحوري والقطري. الرقم 7317 يخص رولمان بلي زاوية (angular contact)."}, {"no": "92", "en": "Bearing lock nut", "ar": "صامولة تثبيت المحمل", "mat": "Steel (صلب)", "fn": "بتثبت المحمل على العمود ومتخليهوش يتحرك."}, {"no": "S1", "en": "Safety washer", "ar": "وردة أمان", "mat": "Spring steel (مكتوب على الرسمة \"SRING STEEL\")", "fn": "بتتثنى فتمنع صامولة التثبيت من إنها تفك من الاهتزاز."}, {"no": "7", "en": "Spacer ring", "ar": "حلقة تباعد", "mat": "ASTM A29 Grade 1035 (صلب كربوني)", "fn": "بتظبط المسافة بين القطع على العمود."}, {"no": "9, 9A", "en": "Deflector disk (2 pcs)", "ar": "قرص تحويل / رشاش", "mat": "ASTM A276 Type 316L (ستانلس)", "fn": "بيرمي أي سائل بيجي على العمود بعيد عن المحمل."}, {"no": "F1", "en": "Felt", "ar": "لباد (فيلت)", "mat": "Felt", "fn": "سدادة ناعمة بتمنع دخول التراب وخروج الشحم."}, {"no": "G1", "en": "Greaser", "ar": "مشحمة", "mat": "S304 SS (ستانلس 304)", "fn": "نقطة تشحيم المحامل."}]}, {"title": "إحكام العمود (الحشو)", "intro": "هنا العمود بيعدي من الجزء المبلول للجزء الجاف من غير تسريب.", "parts": [{"no": "53", "en": "Stuffing box", "ar": "صندوق الحشو", "mat": "30% chrome cast iron Gx100CrMo30-2", "fn": "الحيز اللي بتتركب فيه حلقات الحشو حوالين العمود."}, {"no": "252", "en": "Packing rings", "ar": "حلقات الحشو (جلاند باكينج)", "mat": "PTFE + graphite", "fn": "بتسد حوالين العمود عشان السائل ميطلعش."}, {"no": "62", "en": "Gland", "ar": "الجلاند (ضاغط الحشو)", "mat": "ASTM A995 Grade 1B CD4MCuN (دوبلكس ستانلس مسبوك)", "fn": "بيضغط حلقات الحشو بالمسامير عشان يظبط درجة الإحكام."}, {"no": "77", "en": "Lantern ring", "ar": "حلقة الفانوس", "mat": "FEP glass loaded (FEP مدعم بألياف زجاج)", "fn": "حلقة بين حلقات الحشو بتوصل سائل تبريد أو غسيل لو متوصل. (الرسمة كاتباها LANTERN)"}, {"no": "238", "en": "Relief pipe", "ar": "ماسورة تصريف / تنفيس", "mat": "ASTM A276 UNS S31803 (دوبلكس ستانلس)", "fn": "ماسورة صغيرة متوصلة بالحشو. وظيفتها بالتحديد مش مكتوبة على الرسمة، وأرجح إنها تصريف أو تنفيس."}]}, {"title": "العمود والجلب والبوش", "intro": "العمود الطويل بينقل الحركة من الموتور للريشة، وعليه جلب بتتآكل بدله.", "parts": [{"no": "59", "en": "Shaft", "ar": "العمود", "mat": "ASTM A276 UNS S31803 + FEP sheathing (دوبلكس ستانلس مغطى بـ FEP)", "fn": "بينقل الدوران من الموتور للريشة تحت."}, {"no": "59A1, 59A2", "en": "Shaft sheathing (2 pcs)", "ar": "غلاف العمود", "mat": "FEP (بلاستيك فلوري)", "fn": "غلاف بيحمي العمود من الحمض. (الرسمة كاتباها SHEATING والمقصود sheathing)"}, {"no": "60", "en": "Shaft sleeve", "ar": "جلبة العمود", "mat": "AFNOR Z8NCDS40.15.5.5M (سبيكة خاصة، شوف الملاحظات)", "fn": "جلبة بتحمي العمود من التآكل والاحتكاك وتتغير بدله."}, {"no": "60B", "en": "Shaft sleeve", "ar": "جلبة العمود", "mat": "ASTM B649 904L (ستانلس عالي المقاومة)", "fn": "نفس الوظيفة. خامتها مختلفة عن 60 و 60C."}, {"no": "60C", "en": "Shaft sleeve", "ar": "جلبة العمود", "mat": "AFNOR Z8NCDS40.15.5.5M (سبيكة خاصة، شوف الملاحظات)", "fn": "نفس الوظيفة."}, {"no": "82, 82C", "en": "Bush bearing (2 pcs)", "ar": "بوشة دعم (محمل انزلاق)", "mat": "Ferro-silicium (حديد زهر عالي السيليكون)", "fn": "بتسند العمود الطويل جوه الماسورة وبتتزيت بالسائل نفسه، ومقاومة للحمض."}]}, {"title": "الجزء الهيدروليكي (الضخ)", "intro": "الأجزاء اللي بتشفط السائل وتدفعه.", "parts": [{"no": "55", "en": "Impeller", "ar": "الريشة (الإمبيلر)", "mat": "AFNOR Z8NCDS40.15.5.5M (سبيكة خاصة، شوف الملاحظات)", "fn": "بتلف وتدي السائل سرعة وضغط."}, {"no": "58", "en": "Impeller lock nut", "ar": "صامولة تثبيت الريشة", "mat": "AFNOR Z8NCDS40.15.5.5M (سبيكة خاصة، شوف الملاحظات)", "fn": "بتثبت الريشة في آخر العمود."}, {"no": "51", "en": "Collector", "ar": "المجمّع (الغلاف الحلزوني)", "mat": "30% chrome cast iron Gx100CrMo30-2", "fn": "بيجمع السائل اللي طالع من الريشة ويوجهه لفوق."}, {"no": "52", "en": "Suction cover", "ar": "غطاء الشفط", "mat": "30% chrome cast iron Gx100CrMo30-2", "fn": "بيقفل الطلمبة من تحت وفيه فتحة دخول السائل."}, {"no": "67", "en": "Casing wear ring, suction side", "ar": "حلقة تآكل الغلاف، جهة الشفط", "mat": "AFNOR Z8NCDS40.15.5.5M (سبيكة خاصة، شوف الملاحظات)", "fn": "خلوص صغير حوالين الريشة بيقلل التسريب الداخلي، وبتتغير لما تتآكل."}, {"no": "68", "en": "Casing wear ring, back side", "ar": "حلقة تآكل الغلاف، الجهة الخلفية", "mat": "AFNOR Z8NCDS40.15.5.5M (سبيكة خاصة، شوف الملاحظات)", "fn": "نفس الوظيفة من ورا الريشة."}, {"no": "51C", "en": "Upper discharge pipe", "ar": "ماسورة الطرد العليا", "mat": "30% chrome cast iron Gx100CrMo30-2", "fn": "القطعة اللي بين المجمّع وماسورة الطرد."}, {"no": "442", "en": "Discharge pipe", "ar": "ماسورة الطرد", "mat": "30% chrome cast iron Gx100CrMo30-2", "fn": "الماسورة الطالعة اللي بيخرج منها السائل فوق."}]}, {"title": "المسامير والجوانات والأورنجات", "intro": "قطع التثبيت والإحكام الصغيرة.", "parts": [{"no": "144, 144A, 144C", "en": "Stud-bolt", "ar": "مسمار قلاووظ (ستود)", "mat": "ASTM A276 UNS S31803 (دوبلكس ستانلس)", "fn": "بيربط الفلنشات والأغطية ببعض."}, {"no": "145, 145A", "en": "Blind nut", "ar": "صامولة عمياء (مقفولة)", "mat": "ASTM A276 UNS S31803 (دوبلكس ستانلس)", "fn": "صامولة بتغطي طرف المسمار وتحميه من السائل."}, {"no": "J1, J2, J5", "en": "Gasket", "ar": "جوان", "mat": "FEP glass loaded (FEP مدعم بألياف زجاج)", "fn": "بيسد بين سطحين متقابلين."}, {"no": "JV", "en": "Vanetex tape gasket", "ar": "جوان شريط (Vanetex)", "mat": "FEP", "fn": "جوان على شكل شريط بيتحط في الوصلات. الاسم \"Vanetex\" زي ما هو مكتوب."}, {"no": "T1, T2, T4, T5, T6, T7, T8, T9, T12, T14, T16, T17, T18", "en": "O-ring (13 numbers)", "ar": "أورنج (حلقة مطاطية دائرية)", "mat": "Viton (مطاط FKM)", "fn": "بيسد الوصلات الثابتة ويمنع التسريب. الفيتون بيستحمل الحمض والحرارة."}]}];
-
 const BLOCKS = [
   {n:1, name:'الجزء الأول: الأجزاء', mins:10},
   {n:2, name:'الجزء التاني: الكورس', mins:25},
   {n:3, name:'الجزء التالت: تمرين مكتبي', mins:15},
   {n:4, name:'الجزء الرابع: سجل العطل', mins:10}
 ];
-
-const TOPICS = [
-  'أنواع الطلمبات الطاردة المركزية',
-  'نظرية العمل والريش (Impeller)',
-  'منحنى الأداء والكفاءة',
-  'الكافيتيشن وأسبابه',
-  'المحاذاة (Alignment)',
-  'البلي (Bearings)',
-  'الميكانيكال سيل والحشو (Seal / Packing)',
-  'التشغيل والإيقاف الصح'
+const PUMP_TOPICS = [
+  'أنواع الطلمبات الطاردة المركزية','نظرية العمل والريش (Impeller)','منحنى الأداء والكفاءة','الكافيتيشن وأسبابه',
+  'المحاذاة (Alignment)','البلي (Bearings)','الميكانيكال سيل والحشو (Seal / Packing)','التشغيل والإيقاف الصح'
 ];
+/* المناطق والمعدات زي تطبيق المعدات */
+const AREAS = [
+  {id:'Melting', ar:'الصهر', eq:['Hopper|هوبر','Feeder|الفيدر','Coils|الكويلات','P-01','A-01','P-38','P-03','P-04','Cv-01','Cv-02','A-02']},
+  {id:'Gases', ar:'الغازات', eq:['Spinning cup','P-26','P-27','P-18','P-19','FA-02']},
+  {id:'Acid', ar:'الحامض', eq:['FA-01','FA-03','P-05','P-07','P-10','P-14','Acid valves|بلوف الحامض']},
+  {id:'Cooling Tower', ar:'التبريد', eq:['P-05','P-06','P-07','FA-01','FA-02','FA-03','FA-04']},
+  {id:'Storage', ar:'التخزين', eq:['P-01','P-02','P-03','P-05','P-06','P-07']}
+];
+function eqList(a){ return a.eq.map(s=>{const p=s.split('|');return {tag:p[0], ar:p[1]||''};}); }
+function isPump(tag){ return /^P-/.test(tag); }
+function hasParts(tag){ return tag==='P-05'||tag==='P-06'; }
 
-const KEY = 'hassan_pump_sheet_v1';
-const blank = () => ({know:{}, shown:{}, topics:{}, stopped:'', checks:['','',''], faults:[], timer:{n:1, left:600, running:false, endsAt:0}});
+const KEY2 = 'pump_sheet_v2';
+const KEY1 = 'hassan_pump_sheet_v1';
+const blankEq = () => ({know:{}, shown:{}, topics:{}, myTopics:[], myParts:[], stopped:'', checks:['','',''], faults:[]});
+const blankTimer = () => ({n:1, left:600, running:false, endsAt:0});
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function $(id){ return document.getElementById(id); }
+
 let S = load();
-
 function load(){
   try{
-    const raw = localStorage.getItem(KEY);
-    if(!raw) return blank();
-    const o = JSON.parse(raw);
-    return Object.assign(blank(), o);
-  }catch(e){ return blank(); }
+    const raw = localStorage.getItem(KEY2);
+    if(raw){ const o = JSON.parse(raw); return Object.assign({cur:'Cooling Tower|P-05', eqs:{}, timer:blankTimer()}, o); }
+  }catch(e){}
+  const s = {cur:'Cooling Tower|P-05', eqs:{}, timer:blankTimer()};
+  /* نسخة من الشيت القديم (v1) تتحط تحت "الشيت القديم". النسخة الأصلية مبتتلمسش. */
+  try{
+    const r1 = localStorage.getItem(KEY1);
+    if(r1){
+      const o = JSON.parse(r1);
+      const e = blankEq();
+      ['know','shown','topics','stopped','checks','faults'].forEach(k=>{ if(o[k]!==undefined) e[k]=o[k]; });
+      s.eqs['old'] = e;
+      if(o.timer) s.timer = Object.assign(blankTimer(), o.timer);
+      s.cur = 'old';
+    }
+  }catch(e){}
+  return s;
 }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
-function $(id){ return document.getElementById(id); }
+function save(){ try{ localStorage.setItem(KEY2, JSON.stringify(S)); }catch(e){} }
+function eqData(){ if(!S.eqs[S.cur]) S.eqs[S.cur]=blankEq(); const e=S.eqs[S.cur]; ['myTopics','myParts'].forEach(k=>{if(!e[k])e[k]=[];}); return e; }
+function curInfo(){
+  if(S.cur==='old') return {area:'', tag:'P-05', ar:'الشيت القديم', label:'الشيت القديم', old:true};
+  const p = S.cur.split('|'); const a = AREAS.find(x=>x.id===p[0]);
+  const e = eqList(a).find(x=>x.tag===p[1]);
+  return {area:a.id, areaAr:a.ar, tag:p[1], ar:e.ar, label:a.id+' · '+p[1], old:false};
+}
 function toast(msg){
-  const t = $('toast'); t.textContent = msg; t.classList.add('on');
-  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('on'), 1800);
+  const t=$('toast'); t.textContent=msg; t.classList.add('on');
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),1800);
+}
+function hasData(id){
+  const e=S.eqs[id]; if(!e) return false;
+  return Object.keys(e.know).length||Object.keys(e.topics).some(k=>e.topics[k])||e.faults.length||(e.myParts&&e.myParts.length)||(e.myTopics&&e.myTopics.length)||(e.stopped||'').trim()||e.checks.some(c=>(c||'').trim());
+}
+
+/* ---------- navigation ---------- */
+function renderNav(){
+  const ac=$('areaChips'); ac.innerHTML='';
+  if(S.eqs['old']){
+    const b=document.createElement('button'); b.className='chip ar old'+(S.cur==='old'?' on':''); b.textContent='الشيت القديم';
+    b.onclick=()=>{S.cur='old'; save(); renderAll();}; ac.appendChild(b);
+  }
+  const curArea = S.cur==='old' ? null : S.cur.split('|')[0];
+  AREAS.forEach(a=>{
+    const b=document.createElement('button'); b.className='chip'+(curArea===a.id?' on':''); b.textContent=a.id;
+    b.onclick=()=>{ S.cur=a.id+'|'+eqList(a)[0].tag; save(); renderAll(); };
+    ac.appendChild(b);
+  });
+  const ec=$('eqChips'); ec.innerHTML='';
+  if(curArea){
+    const a=AREAS.find(x=>x.id===curArea);
+    eqList(a).forEach(e=>{
+      const id=a.id+'|'+e.tag;
+      const b=document.createElement('button'); b.className='chip'+(S.cur===id?' on':'')+(hasData(id)?' has':'');
+      b.textContent=e.tag+(e.ar?' '+e.ar:'');
+      if(e.ar) b.classList.add('ar');
+      b.onclick=()=>{ S.cur=id; save(); renderAll(); };
+      ec.appendChild(b);
+    });
+  } else {
+    ec.innerHTML='<span class="empty" style="padding:0">اختار منطقة فوق عشان تشوف معداتها.</span>';
+  }
+}
+function renderHead(){
+  const c=curInfo();
+  $('eqBig').textContent = c.old ? 'الشيت القديم' : c.tag;
+  $('eqSub').textContent = c.old ? 'اللي كتبته قبل التقسيم، P-05 / P-06' : (c.area+' · منطقة '+c.areaAr+(c.ar?' · '+c.ar:''));
+  $('oldNote').classList.toggle('hidden', !c.old);
+  $('faultEq').textContent = c.old ? 'P-05 / P-06' : c.label;
 }
 
 /* ---------- parts ---------- */
 function partKey(si,pi){ return 's'+si+'p'+pi; }
-
 function renderParts(){
-  const w = $('partsWrap');
-  w.innerHTML = '';
-  PARTS.forEach((sec, si)=>{
-    const box = document.createElement('div');
-    box.className = 'sec';
-    box.innerHTML = '<div class="sechead"><h3>'+sec.title+'</h3><p>'+sec.intro+'</p></div>';
-    sec.parts.forEach((p, pi)=>{
-      const k = partKey(si,pi);
-      const row = document.createElement('div');
-      row.className = 'part';
-      row.innerHTML =
-        '<div class="prow">'+
-          '<span class="pno">'+p.no+'</span>'+
-          '<div class="pname"><b>'+p.en+'</b><span>'+p.ar+'</span></div>'+
-          '<div class="pbtns">'+
-            '<button class="icobtn eye'+(S.shown[k]?' on':'')+'">الوظيفة</button>'+
-            '<button class="icobtn flag'+(S.know[k]==='no'?' on':'')+'">مش عارف</button>'+
-          '</div>'+
-        '</div>'+
-        '<div class="pfn'+(S.shown[k]?'':' hidden')+'">'+
-          '<div class="mat">'+p.mat+'</div>'+p.fn+
-        '</div>';
-      const eye = row.querySelector('.eye');
-      const flag = row.querySelector('.flag');
-      const fn = row.querySelector('.pfn');
-      eye.addEventListener('click', ()=>{
-        const on = !S.shown[k];
-        S.shown[k] = on; eye.classList.toggle('on', on); fn.classList.toggle('hidden', !on); save();
-      });
-      flag.addEventListener('click', ()=>{
-        if(S.know[k]==='no'){ delete S.know[k]; flag.classList.remove('on'); }
-        else { S.know[k] = 'no'; flag.classList.add('on'); }
-        save(); renderStat();
-      });
+  const c=curInfo(), E=eqData(), w=$('partsWrap');
+  w.innerHTML='';
+  const show = c.old || hasParts(c.tag);
+  document.querySelector('#b1 .stat').style.display = show?'':'none';
+  $('hideAll').style.display = show?'':'none';
+  $('copyUnknown').style.display = show?'':'none';
+  if(!show){
+    w.innerHTML='<p class="nopart">مفيش جدول أجزاء جاهز للمعدة دي. جدول الـ37 جزء متاح بس لـ P-05 / P-06 (طلمبة VAS450-55). ضيف الأجزاء بتاعتك من تحت.</p>';
+    renderStat(); renderMyParts(); return;
+  }
+  if(!c.old){
+    const n=document.createElement('p'); n.className='eqnote';
+    n.textContent='الجدول ده من رسم الطلمبة 10113-P-05/P-06. اتأكد إنه نفس الموديل في المنطقة دي قبل ما تعتمد عليه.';
+    w.appendChild(n);
+  }
+  PARTS.forEach((sec,si)=>{
+    const box=document.createElement('div'); box.className='sec';
+    box.innerHTML='<div class="sechead"><h3>'+sec.title+'</h3><p>'+sec.intro+'</p></div>';
+    sec.parts.forEach((p,pi)=>{
+      const k=partKey(si,pi);
+      const row=document.createElement('div'); row.className='part';
+      row.innerHTML=
+        '<div class="prow"><span class="pno">'+p.no+'</span>'+
+        '<div class="pname"><b>'+p.en+'</b><span>'+p.ar+'</span></div>'+
+        '<div class="pbtns"><button class="icobtn eye'+(E.shown[k]?' on':'')+'">الوظيفة</button>'+
+        '<button class="icobtn flag'+(E.know[k]==='no'?' on':'')+'">مش عارف</button></div></div>'+
+        '<div class="pfn'+(E.shown[k]?'':' hidden')+'"><div class="mat">'+p.mat+'</div>'+p.fn+'</div>';
+      const eye=row.querySelector('.eye'), flag=row.querySelector('.flag'), fn=row.querySelector('.pfn');
+      eye.onclick=()=>{ const on=!E.shown[k]; E.shown[k]=on; eye.classList.toggle('on',on); fn.classList.toggle('hidden',!on); save(); };
+      flag.onclick=()=>{
+        if(E.know[k]==='no'){ delete E.know[k]; flag.classList.remove('on'); } else { E.know[k]='no'; flag.classList.add('on'); }
+        save(); renderStat(); renderNav();
+      };
       box.appendChild(row);
     });
     w.appendChild(box);
   });
-  renderStat();
+  renderStat(); renderMyParts();
 }
-
 function allParts(){
-  const out = [];
-  PARTS.forEach((sec,si)=> sec.parts.forEach((p,pi)=> out.push({p, k:partKey(si,pi)})));
-  return out;
+  const c=curInfo(); if(!(c.old||hasParts(c.tag))) return [];
+  const out=[]; PARTS.forEach((sec,si)=>sec.parts.forEach((p,pi)=>out.push({p,k:partKey(si,pi)}))); return out;
 }
-
 function renderStat(){
-  const all = allParts();
-  const unk = all.filter(x=>S.know[x.k]==='no').length;
-  const rest = all.length - unk;
-  $('stat1').innerHTML = '<span>عارف <b>'+rest+'</b> من '+all.length+'</span><span>مش عارف <b style="color:#b91c1c">'+unk+'</b></span>';
+  const E=eqData(), all=allParts(), unk=all.filter(x=>E.know[x.k]==='no').length;
+  $('stat1').innerHTML = all.length ? '<span>عارف <b>'+(all.length-unk)+'</b> من '+all.length+'</span><span>مش عارف <b style="color:#b91c1c">'+unk+'</b></span>' : '';
 }
-
-/* ---------- topics ---------- */
-function renderTopics(){
-  const w = $('topicsWrap'); w.innerHTML = '';
-  TOPICS.forEach((t,i)=>{
-    const row = document.createElement('div');
-    row.className = 'topic';
-    row.innerHTML = '<div class="t">'+t+'</div><button class="icobtn'+(S.topics[i]?' on':'')+'">'+(S.topics[i]?'فهمته':'لسه')+'</button>';
-    const b = row.querySelector('button');
-    b.addEventListener('click', ()=>{
-      S.topics[i] = !S.topics[i]; save();
-      b.classList.toggle('on', !!S.topics[i]);
-      b.textContent = S.topics[i] ? 'فهمته' : 'لسه';
-    });
-    w.appendChild(row);
-  });
-}
-
-/* ---------- faults ---------- */
-function renderFaults(){
-  const w = $('faultsWrap'); w.innerHTML = '';
-  if(!S.faults.length){
-    w.innerHTML = '<p class="empty">مفيش أعطال مسجلة لسه.</p>';
-    return;
-  }
-  S.faults.slice().reverse().forEach(f=>{
-    const d = document.createElement('div');
-    d.className = 'fault';
-    const parts = [];
-    if(f.problem) parts.push('العطل: '+f.problem);
-    if(f.cause) parts.push('السبب: '+f.cause);
-    if(f.action) parts.push('اللي اتعمل: '+f.action);
-    d.innerHTML = '<button class="del" data-id="'+f.id+'">حذف</button><h4>'+f.eq+' · '+f.date+'</h4><p>'+parts.join('\n')+'</p>';
-    d.querySelector('.del').addEventListener('click', ()=>{
-      S.faults = S.faults.filter(x=>x.id!==f.id); save(); renderFaults();
-    });
+function renderMyParts(){
+  const E=eqData(), w=$('myPartsWrap'); w.innerHTML='';
+  E.myParts.forEach(p=>{
+    const d=document.createElement('div'); d.className='fault';
+    d.innerHTML='<button class="del">حذف</button><h4>'+esc(p.name)+'</h4><p>'+esc(p.fn||'')+'</p>';
+    d.querySelector('.del').onclick=()=>{ E.myParts=E.myParts.filter(x=>x.id!==p.id); save(); renderMyParts(); renderNav(); };
     w.appendChild(d);
   });
 }
+$('addPart').onclick=()=>{
+  const n=$('npName').value.trim(); if(!n){ toast('اكتب اسم الجزء'); return; }
+  eqData().myParts.push({id:String(Date.now()), name:n, fn:$('npFn').value.trim()});
+  $('npName').value=''; $('npFn').value=''; save(); renderMyParts(); renderNav(); toast('اتضاف');
+};
+
+/* ---------- topics ---------- */
+function topicList(){
+  const c=curInfo(), E=eqData();
+  const base = (c.old || isPump(c.tag)) ? PUMP_TOPICS.map((t,i)=>({key:String(i), t})) : [];
+  return base.concat(E.myTopics.map(m=>({key:'m'+m.id, t:m.t, mine:m.id})));
+}
+function renderTopics(){
+  const c=curInfo(), E=eqData(), w=$('topicsWrap'); w.innerHTML='';
+  $('topicsTitle').textContent = (c.old||isPump(c.tag)) ? 'مواضيع الكورس العربي (طلمبات)' : 'مواضيعك للمعدة دي';
+  const list=topicList();
+  if(!list.length) w.innerHTML='<p class="empty" style="padding-top:12px">مفيش مواضيع جاهزة للمعدة دي. ضيف مواضيعك من تحت.</p>';
+  list.forEach(it=>{
+    const row=document.createElement('div'); row.className='topic';
+    row.innerHTML='<div class="t">'+esc(it.t)+'</div><button class="icobtn'+(E.topics[it.key]?' on':'')+'">'+(E.topics[it.key]?'فهمته':'لسه')+'</button>'+(it.mine?'<button class="del" style="border:none;background:none;color:#b91c1c;font-family:inherit;font-size:12.5px">حذف</button>':'');
+    const b=row.querySelector('.icobtn');
+    b.onclick=()=>{ E.topics[it.key]=!E.topics[it.key]; save(); b.classList.toggle('on',!!E.topics[it.key]); b.textContent=E.topics[it.key]?'فهمته':'لسه'; renderNav(); };
+    const d=row.querySelector('.del');
+    if(d) d.onclick=()=>{ E.myTopics=E.myTopics.filter(x=>x.id!==it.mine); delete E.topics[it.key]; save(); renderTopics(); renderNav(); };
+    w.appendChild(row);
+  });
+}
+$('addTopic').onclick=()=>{
+  const t=$('ntName').value.trim(); if(!t){ toast('اكتب الموضوع'); return; }
+  eqData().myTopics.push({id:String(Date.now()), t}); $('ntName').value=''; save(); renderTopics(); renderNav();
+};
+
+/* ---------- links ---------- */
+function linkHtml(href,title,small){
+  return '<a class="link" href="'+href+'" target="_blank" rel="noopener"><span class="arw">↗</span><span>'+title+'<small>'+small+'</small></span></a>';
+}
+function renderLinks(){
+  const c=curInfo(); let cl='', ex='';
+  if(c.old || isPump(c.tag)){
+    cl += linkHtml('https://eg-24.com/','كورس أكاديمية مصر 24 (عربي، 13 درس)','eg-24.com');
+    cl += linkHtml('https://www.youtube.com/watch?v=7LzjTBAKBL4','شرح مكونات الطلمبة وطريقة عملها (عربي)','youtube.com');
+    cl += linkHtml('https://www.youtube.com/watch?v=iPH_YT_5SvA','فك وتركيب طلمبة خطوة بخطوة (إنجليزي)','youtube.com');
+  }
+  if(c.old || c.tag==='P-26' || c.tag==='P-27') ex += linkHtml('https://files.instinct.com/mmzdxnfvo5ny-blowdown-p-26-27','شيت مانيوال P-26 / P-27','ملف التركيب والصيانة');
+  if(c.old || hasParts(c.tag)) ex += linkHtml('https://files.instinct.com/z3lk1bvnx72c-vas450-55','جدول أجزاء الطلمبة VAS450-55','37 قطعة بالعربي والإنجليزي');
+  $('courseLinks').innerHTML=cl; $('exLinks').innerHTML=ex;
+}
+
+/* ---------- inputs ---------- */
+function renderInputs(){
+  const E=eqData();
+  ['c0','c1','c2'].forEach((id,i)=>{ $(id).value=E.checks[i]||''; });
+  $('stopped').value=E.stopped||'';
+  $('fProblem').value=''; $('fCause').value=''; $('fAction').value='';
+}
+['c0','c1','c2'].forEach((id,i)=>{ $(id).addEventListener('input',()=>{ eqData().checks[i]=$(id).value; save(); }); });
+$('stopped').addEventListener('input',()=>{ eqData().stopped=$('stopped').value; save(); });
+
+/* ---------- faults ---------- */
+function renderFaults(){
+  const E=eqData(), w=$('faultsWrap'); w.innerHTML='';
+  if(!E.faults.length){ w.innerHTML='<p class="empty">مفيش أعطال مسجلة لسه.</p>'; return; }
+  E.faults.slice().reverse().forEach(f=>{
+    const d=document.createElement('div'); d.className='fault';
+    const ps=[]; if(f.problem) ps.push('العطل: '+f.problem); if(f.cause) ps.push('السبب: '+f.cause); if(f.action) ps.push('اللي اتعمل: '+f.action);
+    d.innerHTML='<button class="del">حذف</button><h4>'+esc((f.eq?f.eq+' · ':'')+f.date)+'</h4><p>'+esc(ps.join('\n'))+'</p>';
+    d.querySelector('.del').onclick=()=>{ E.faults=E.faults.filter(x=>x.id!==f.id); save(); renderFaults(); renderNav(); };
+    w.appendChild(d);
+  });
+}
+$('addFault').onclick=()=>{
+  const E=eqData(), c=curInfo();
+  const date=$('fDate').value||new Date().toISOString().slice(0,10);
+  const problem=$('fProblem').value.trim(), cause=$('fCause').value.trim(), action=$('fAction').value.trim();
+  if(!problem&&!cause&&!action){ toast('اكتب العطل الأول'); return; }
+  E.faults.push({id:String(Date.now()), eq:c.old?'':c.tag, date, problem, cause, action});
+  save(); $('fProblem').value=''; $('fCause').value=''; $('fAction').value='';
+  renderFaults(); renderNav(); toast('اتسجل');
+};
 
 /* ---------- timer ---------- */
-function fmt(sec){
-  sec = Math.max(0, Math.round(sec));
-  const m = Math.floor(sec/60), s = sec%60;
-  return m+':'+String(s).padStart(2,'0');
-}
+function fmt(sec){ sec=Math.max(0,Math.round(sec)); return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'); }
 function blockLeft(n){
-  if(S.timer.n !== n) return BLOCKS[n-1].mins*60;
-  if(S.timer.running && S.timer.endsAt){
-    return Math.max(0, (S.timer.endsAt - Date.now())/1000);
-  }
-  return S.timer.left;
+  const T=S.timer;
+  if(T.n!==n) return BLOCKS[n-1].mins*60;
+  if(T.running&&T.endsAt) return Math.max(0,(T.endsAt-Date.now())/1000);
+  return T.left;
 }
-function setBlock(n, keepLeft){
-  S.timer.n = n;
-  if(!keepLeft) S.timer.left = BLOCKS[n-1].mins*60;
-  S.timer.running = false; S.timer.endsAt = 0;
-  save(); paintTimer();
-}
+function setBlock(n,keepLeft){ const T=S.timer; T.n=n; if(!keepLeft) T.left=BLOCKS[n-1].mins*60; T.running=false; T.endsAt=0; save(); paintTimer(); }
 function paintTimer(){
-  const n = S.timer.n;
-  const left = blockLeft(n);
-  const c = $('clock');
-  c.textContent = fmt(left);
-  c.classList.toggle('done', left <= 0);
-  $('tName').textContent = BLOCKS[n-1].name;
-  $('timerBtn').textContent = S.timer.running ? 'وقف' : (left <= 0 ? 'خلص' : (left < BLOCKS[n-1].mins*60 ? 'كمل' : 'ابدأ'));
-  document.querySelectorAll('#hbar i').forEach((el,i)=> el.classList.toggle('on', i < n-1));
+  const T=S.timer, n=T.n, left=blockLeft(n), c=$('clock');
+  c.textContent=fmt(left); c.classList.toggle('done',left<=0);
+  $('tName').textContent=BLOCKS[n-1].name;
+  $('timerBtn').textContent=T.running?'وقف':(left<=0?'خلص':(left<BLOCKS[n-1].mins*60?'كمل':'ابدأ'));
+  document.querySelectorAll('#hbar i').forEach((el,i)=>el.classList.toggle('on',i<n-1));
 }
-$('timerBtn').addEventListener('click', ()=>{
-  const n = S.timer.n;
-  if(S.timer.running){
-    S.timer.left = blockLeft(n); S.timer.running = false; S.timer.endsAt = 0;
-  } else {
-    if(blockLeft(n) <= 0) S.timer.left = BLOCKS[n-1].mins*60;
-    S.timer.running = true; S.timer.endsAt = Date.now() + blockLeft(n)*1000;
-    S.timer.left = blockLeft(n);
-  }
+$('timerBtn').onclick=()=>{
+  const T=S.timer, n=T.n;
+  if(T.running){ T.left=blockLeft(n); T.running=false; T.endsAt=0; }
+  else { if(blockLeft(n)<=0) T.left=BLOCKS[n-1].mins*60; T.running=true; T.endsAt=Date.now()+blockLeft(n)*1000; T.left=blockLeft(n); }
   save(); paintTimer();
-});
+};
 document.querySelectorAll('.tstart').forEach(b=>{
-  b.addEventListener('click', (ev)=>{
+  b.addEventListener('click',ev=>{
     ev.stopPropagation();
-    const n = parseInt(b.dataset.n,10);
-    setBlock(n, false);
-    S.timer.running = true; S.timer.endsAt = Date.now() + S.timer.left*1000;
-    save(); paintTimer();
+    setBlock(parseInt(b.dataset.n,10),false);
+    S.timer.running=true; S.timer.endsAt=Date.now()+S.timer.left*1000; save(); paintTimer();
   });
 });
-setInterval(()=>{ if(S.timer.running){ paintTimer(); if(blockLeft(S.timer.n) <= 0){ S.timer.running=false; S.timer.endsAt=0; S.timer.left=0; save(); paintTimer(); toast('خلص وقت الجزء ده'); } } }, 1000);
+setInterval(()=>{ if(S.timer.running){ paintTimer(); if(blockLeft(S.timer.n)<=0){ S.timer.running=false; S.timer.endsAt=0; S.timer.left=0; save(); paintTimer(); toast('خلص وقت الجزء ده'); } } },1000);
 
-/* ---------- copy helpers ---------- */
+/* ---------- copy ---------- */
 function copyText(txt){
-  const done = ()=> toast('اتنسخ');
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(done).catch(()=>fallback(txt));
-  } else fallback(txt);
+  const done=()=>toast('اتنسخ');
   function fallback(t){
-    const ta = document.createElement('textarea');
-    ta.value = t; ta.style.position='fixed'; ta.style.opacity='0';
+    const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
     document.body.appendChild(ta); ta.select();
     try{ document.execCommand('copy'); done(); }catch(e){ toast('مقدرتش أنسخ'); }
     document.body.removeChild(ta);
   }
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(()=>fallback(txt)); else fallback(txt);
 }
-$('copyUnknown').addEventListener('click', ()=>{
-  const unk = allParts().filter(x=>S.know[x.k]==='no');
+$('copyUnknown').onclick=()=>{
+  const E=eqData(), unk=allParts().filter(x=>E.know[x.k]==='no');
   if(!unk.length){ toast('مفيش أجزاء متعلّمة'); return; }
-  const txt = 'الأجزاء اللي مش فاهمها في P-05/P-06 ('+unk.length+'):\n' + unk.map(x=>'- '+x.p.en+' ('+x.p.ar+')').join('\n');
-  copyText(txt);
-});
-$('copyFaults').addEventListener('click', ()=>{
-  if(!S.faults.length){ toast('السجل فاضي'); return; }
-  const txt = S.faults.map(f=>[f.eq+' - '+f.date, f.problem&&('العطل: '+f.problem), f.cause&&('السبب: '+f.cause), f.action&&('اللي اتعمل: '+f.action)].filter(Boolean).join('\n')).join('\n\n');
-  copyText(txt);
-});
-$('copySummary').addEventListener('click', ()=>{
-  const all = allParts();
-  const unk = all.filter(x=>S.know[x.k]==='no');
-  const known = all.length - unk.length;
-  const tDone = TOPICS.filter((t,i)=>S.topics[i]).length;
-  const lines = [];
-  lines.push('شيت الطلمبات - ملخص ساعة');
-  lines.push('١ الأجزاء: عارف '+known+' من '+all.length+'. مش فاهم: '+unk.length);
-  if(unk.length) lines.push(unk.map(x=>'  - '+x.p.en+' ('+x.p.ar+')').join('\n'));
-  lines.push('٢ الكورس: '+tDone+' من '+TOPICS.length+' مواضيع'+(S.stopped?(' | وقفت عند: '+S.stopped):''));
-  const checks = S.checks.filter(x=>x.trim());
-  lines.push('٣ تمرين: أول 3 حاجات هشيك عليها (على الورق):');
-  lines.push(checks.length? checks.map((c,i)=>'  '+(i+1)+') '+c).join('\n') : '  (فاضي)');
-  lines.push('٤ سجل الأعطال: '+S.faults.length);
-  S.faults.forEach(f=>{
-    lines.push('  - '+f.eq+' '+f.date+(f.problem?(' | '+f.problem):'')+(f.cause?(' | السبب: '+f.cause):''));
-  });
-  copyText(lines.join('\n'));
-});
-
-/* ---------- misc ---------- */
-$('hideAll').addEventListener('click', ()=>{
-  const anyShown = Object.keys(S.shown).some(k=>S.shown[k]);
-  S.shown = {};
-  if(!anyShown){ /* show all */ allParts().forEach(x=> S.shown[x.k]=true); }
+  copyText('الأجزاء اللي مش فاهمها في '+curInfo().label+' ('+unk.length+'):\n'+unk.map(x=>'- '+x.p.en+' ('+x.p.ar+')').join('\n'));
+};
+$('copyFaults').onclick=()=>{
+  const E=eqData(); if(!E.faults.length){ toast('السجل فاضي'); return; }
+  copyText(E.faults.map(f=>[(f.eq?f.eq+' - ':'')+f.date,f.problem&&('العطل: '+f.problem),f.cause&&('السبب: '+f.cause),f.action&&('اللي اتعمل: '+f.action)].filter(Boolean).join('\n')).join('\n\n'));
+};
+$('copySummary').onclick=()=>{
+  const E=eqData(), c=curInfo(), all=allParts(), unk=all.filter(x=>E.know[x.k]==='no'), tl=topicList();
+  const L=[]; L.push('شيت الطلمبات - '+c.label);
+  if(all.length){ L.push('١ الأجزاء: عارف '+(all.length-unk.length)+' من '+all.length+'. مش فاهم: '+unk.length); if(unk.length) L.push(unk.map(x=>'  - '+x.p.en+' ('+x.p.ar+')').join('\n')); }
+  if(E.myParts.length) L.push('أجزاء مضافة: '+E.myParts.map(p=>p.name).join('، '));
+  L.push('٢ الكورس: '+tl.filter(t=>E.topics[t.key]).length+' من '+tl.length+' مواضيع'+(E.stopped?(' | وقفت عند: '+E.stopped):''));
+  const ch=E.checks.filter(x=>x.trim());
+  L.push('٣ تمرين (على الورق):'); L.push(ch.length?ch.map((x,i)=>'  '+(i+1)+') '+x).join('\n'):'  (فاضي)');
+  L.push('٤ سجل الأعطال: '+E.faults.length);
+  E.faults.forEach(f=>L.push('  - '+f.date+(f.problem?(' | '+f.problem):'')+(f.cause?(' | السبب: '+f.cause):'')));
+  copyText(L.join('\n'));
+};
+$('hideAll').onclick=()=>{
+  const E=eqData(), anyShown=Object.keys(E.shown).some(k=>E.shown[k]);
+  E.shown={}; if(!anyShown) allParts().forEach(x=>E.shown[x.k]=true);
   save(); renderParts();
-  $('hideAll').textContent = anyShown ? 'اعرض كل الوظايف' : 'اخفي كل الوظايف';
-});
-$('addFault').addEventListener('click', ()=>{
-  const eq = $('fEq').value.trim() || 'P-05';
-  const date = $('fDate').value || new Date().toISOString().slice(0,10);
-  const problem = $('fProblem').value.trim();
-  const cause = $('fCause').value.trim();
-  const action = $('fAction').value.trim();
-  if(!problem && !cause && !action){ toast('اكتب العطل الأول'); return; }
-  S.faults.push({id:String(Date.now()), eq, date, problem, cause, action});
-  save();
-  $('fProblem').value=''; $('fCause').value=''; $('fAction').value='';
-  renderFaults(); toast('اتسجل');
-});
-['c0','c1','c2'].forEach((id,i)=>{
-  $(id).value = S.checks[i] || '';
-  $(id).addEventListener('input', ()=>{ S.checks[i] = $(id).value; save(); });
-});
-$('stopped').value = S.stopped || '';
-$('stopped').addEventListener('input', ()=>{ S.stopped = $('stopped').value; save(); });
-$('resetAll').addEventListener('click', ()=>{
-  if(!confirm('هيتمسح كل اللي كتبته في الشيت. متأكد؟')) return;
-  S = blank(); save();
-  renderParts(); renderTopics(); renderFaults();
-  ['c0','c1','c2','stopped','fProblem','fCause','fAction'].forEach(id=>{ $(id).value=''; });
-  paintTimer(); toast('اتصفّر');
-});
+  $('hideAll').textContent=anyShown?'اعرض كل الوظايف':'اخفي كل الوظايف';
+};
+$('resetEq').onclick=()=>{
+  if(!confirm('هيتمسح اللي كتبته في '+curInfo().label+' بس. متأكد؟')) return;
+  S.eqs[S.cur]=blankEq(); save(); renderAll(); toast('اتصفّر');
+};
+$('fDate').value=new Date().toISOString().slice(0,10);
 
-const today = new Date();
-$('fDate').value = today.toISOString().slice(0,10);
-
-renderParts(); renderTopics(); renderFaults(); paintTimer();
+function renderAll(){ renderNav(); renderHead(); renderParts(); renderTopics(); renderLinks(); renderInputs(); renderFaults(); paintTimer(); window.scrollTo(0,0); }
+renderAll();
+save();
 </script>
 </body>
 </html>
