@@ -151,13 +151,91 @@
   .rt .hot{background:var(--amber-soft);font-weight:800}
   .rnote{font-size:11.5px;color:var(--muted)}
   .eqnote{margin:0 14px 12px;font-size:12px;color:#7c3a06;background:var(--amber-soft);border-radius:10px;padding:8px 10px;line-height:1.6}
+
+  /* ===== مشاركة الشيت ===== */
+  #gate{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#0f766e,#0b5a54);
+    display:none;align-items:center;justify-content:center;padding:22px}
+  #gate.on{display:flex}
+  .gcard{background:#fff;border-radius:20px;padding:22px 18px 18px;width:100%;max-width:370px;
+    box-shadow:0 18px 50px rgba(4,20,18,.28);text-align:center}
+  .gic{width:52px;height:52px;border-radius:16px;background:var(--teal-soft);color:var(--teal);
+    display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 10px}
+  .gcard h1{margin:0;font-size:20px;font-weight:800}
+  .gsub{margin:4px 0 16px;font-size:13px;color:var(--muted)}
+  .gintro{margin:0 0 14px;font-size:12.5px;color:#3c4a46;line-height:1.75;text-align:right;
+    background:#f4f8f7;border:1px solid #e2ecea;border-radius:12px;padding:10px 12px}
+  .gcard label{display:block;text-align:right;font-size:13px;font-weight:700;margin-bottom:5px}
+  .gcard input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+    font-family:inherit;font-size:16px;text-align:right;background:#fff;color:var(--ink)}
+  .gcard input:focus{outline:2px solid #bfe3dd;border-color:var(--teal)}
+  .lerr{min-height:18px;font-size:12.5px;color:#b91c1c;margin:6px 0 4px;text-align:right}
+  .gbtn{width:100%;min-height:48px;font-size:15.5px}
+  .gnote{margin:12px 0 0;font-size:11.5px;color:var(--muted);line-height:1.7;text-align:right}
+  #mig{position:fixed;inset:0;z-index:110;background:rgba(8,22,20,.55);display:none;
+    align-items:flex-end;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+  #mig.on{display:flex}
+  .migcard{background:#fff;border-radius:18px;padding:18px 16px;width:100%;max-width:520px;margin:0 auto}
+  .migcard h3{margin:0 0 6px;font-size:16.5px;font-weight:800}
+  .migcard p{margin:0 0 14px;font-size:13.5px;color:#3c4a46;line-height:1.7}
+  .migcard .mini{font-size:11.5px;color:var(--muted);margin:10px 0 0}
+  .migcard .btn{width:100%}
+  .syncrow{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .who{font-size:12px;color:#cfe9e5;font-weight:700}
+  .pill{font-size:11.5px;font-weight:800;border-radius:99px;padding:3px 9px;
+    background:rgba(255,255,255,.18);color:#fff}
+  .pill.ok{background:#7ee3d4;color:#0b3d38}
+  .pill.wait{background:#fde68a;color:#7c4a03}
+  .pill.off{background:rgba(255,255,255,.22);color:#fff}
+  .sharecard{margin-top:4px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+  .sharecard b{display:block;font-size:14px;margin-bottom:4px}
+  .sharecard p{margin:0 0 12px;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .sharecard .btn{width:100%;margin-bottom:8px}
+  #adminBox{border-top:1px dashed var(--line);padding-top:12px;margin-bottom:10px}
+  #adminBox label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;text-align:right}
+  #adminBox input{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;
+    font-family:inherit;font-size:15px;background:#fff;margin-bottom:8px;text-align:left}
+  #adminBox .mini{margin:6px 0 0;font-size:11.5px;color:var(--teal);min-height:14px;text-align:right}
 </style>
 </head>
 <body>
+<div id="gate" class="on">
+  <div class="gcard">
+    <div class="gic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#0f766e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.1 2.1 0 0 1-3-3z"/><path d="M19.7 11.3 21 10a5.6 5.6 0 0 0-6.6-6.6L13 4.7"/></svg></div>
+    <h1>شيت الطلمبات</h1>
+    <p class="gsub">مذكرة دراسة شخصية · حسن وهيثم</p>
+    <div id="gSetup" class="hidden">
+      <p class="gintro">أنت أول واحد بيفتح الشيت. اختار كلمة السر بتاعتك انت — كلمة جديدة خاصة بالشيت ده، مش بتاعة سجل المعدات.</p>
+      <label for="pw1">كلمة السر</label>
+      <input id="pw1" type="password" autocomplete="new-password" placeholder="6 حروف أو أرقام على الأقل">
+      <label for="pw2" style="margin-top:10px">اكتبها تاني</label>
+      <input id="pw2" type="password" autocomplete="new-password" placeholder="تاني مرة" onkeydown="if(event.key==='Enter')doSetup()">
+      <div id="lerr" class="lerr"></div>
+      <button class="btn primary gbtn" id="setupBtn" onclick="doSetup()">ابدأ</button>
+      <p class="gnote">الكلمة دي بتفضل معاك، ومحدش بيشوفها غيرك.</p>
+    </div>
+    <div id="gLogin" class="hidden">
+      <label for="pw">كلمة السر</label>
+      <input id="pw" type="password" autocomplete="current-password" placeholder="كلمة السر" onkeydown="if(event.key==='Enter')doLogin()">
+      <div id="lerr2" class="lerr"></div>
+      <button class="btn primary gbtn" id="loginBtn" onclick="doLogin()">دخول</button>
+      <p class="gnote">الشيت ده لحسن وهيثم بس. محدش تاني يقدر يقراه.</p>
+    </div>
+  </div>
+</div>
+<div id="mig">
+  <div class="migcard">
+    <h3>شيتك اللي على التليفون</h3>
+    <p id="migTxt"></p>
+    <button class="btn primary" onclick="uploadAll()">ارفع للسيرفر وابدأ المشاركة</button>
+    <button class="btn ghost" style="margin-top:8px" onclick="keepLocal()">سيبها على التليفون دلوقتي</button>
+    <p class="mini">نسخة من شيتك بتفضل محفوظة على التليفون في كل الاحوال، ومش هتتمسح.</p>
+  </div>
+</div>
 <header class="top">
   <div class="wrap">
     <h1>شيت الطلمبات</h1>
     <p id="subt">مذكرة دراسة شخصية · مقسومة بالمنطقة والمعدة</p>
+    <div class="syncrow"><span class="who" id="who">حسن · مسؤول</span><span class="pill" id="syn">متزامن ✓</span></div>
     <div class="hbar" id="hbar"><i></i><i></i><i></i><i></i></div>
   </div>
 </header>
@@ -266,7 +344,18 @@
   <div class="foot">
     <button class="btn primary" id="copySummary">انسخ ملخص المعدة دي</button>
     <button class="btn ghost" id="resetEq">امسح اللي كتبته في المعدة دي بس</button>
-    <p class="note">كل حاجة بتتسجل على تليفونك لوحده، تحت كل معدة. الشيت ده مش مربوط بتطبيق المعدات ولا بشغل الفريق.</p>
+    <div class="sharecard">
+      <b>الشيت مشترك</b>
+      <p>حسن وهيثم بس اللي بيفتحوا الشيت، كل واحد بكلمة السر بتاعته. التعديل بيوصل للتاني في ثواني، ولو النت قطع بيتحفظ على تليفونك ويروح للسيرفر أول ما يرجع.</p>
+      <div id="adminBox" style="display:none">
+        <label for="wpw">كلمة سر هيثم</label>
+        <input id="wpw" type="text" dir="auto" placeholder="اكتب كلمة السر اللي هتبعتها لهيثم">
+        <button class="btn ghost" onclick="saveWriter()">احفظ كلمة سر هيثم</button>
+        <p class="mini" id="wstat"></p>
+      </div>
+      <button class="btn ghost" id="upLocal" style="display:none">ارفع شيت التليفون للسيرفر</button>
+      <button class="btn ghost" onclick="logout()">خروج من التليفون ده</button>
+    </div>
   </div>
 </div>
 
@@ -308,8 +397,8 @@ const blankTimer = () => ({n:1, left:600, running:false, endsAt:0});
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function $(id){ return document.getElementById(id); }
 
-let S = load();
-function load(){
+let S = loadLocal();
+function loadLocal(){
   try{
     const raw = localStorage.getItem(KEY2);
     if(raw){ const o = JSON.parse(raw); return Object.assign({cur:'Cooling Tower|P-05', eqs:{}, timer:blankTimer()}, o); }
@@ -329,7 +418,243 @@ function load(){
   }catch(e){}
   return s;
 }
-function save(){ try{ localStorage.setItem(KEY2, JSON.stringify(S)); }catch(e){} }
+/* ===== مشاركة الشيت — سيرفر خاص بالشيت لوحده (Supabase pump-sheet) ===== */
+var SB='https://divtwscwoqactnearhsf.supabase.co',AK='sb_publishable_uL3ewoxzqHryJdJY_j5_9Q_h_B41T17';
+var TOKK='pump-token',ROLEK='pump-role',BACKUPK='pump-backup-before-share',MIGK='pump-shared-v1',PREF='pmp:';
+var TOKEN=null,ROLE=null,SNAP={},DIRTY=false,VER=0,ONLINE=true,BUSY=false,LOADED=false,MODE='local';
+try{ TOKEN=localStorage.getItem(TOKK)||null; ROLE=localStorage.getItem(ROLEK)||null; }catch(e){ TOKEN=null; ROLE=null; }
+
+function rpc(fn,body){
+  return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':AK,'Content-Type':'application/json'},body:JSON.stringify(body||{})})
+    .then(function(r){ return r.text().then(function(t){
+      var j=null; try{ j=t?JSON.parse(t):null; }catch(e){}
+      if(!r.ok) throw new Error((j&&j.message)||('http'+r.status));
+      return j;
+    }); });
+}
+function setSession(t,role){ TOKEN=t; ROLE=role;
+  try{ if(t){ localStorage.setItem(TOKK,t); localStorage.setItem(ROLEK,role||''); } else { localStorage.removeItem(TOKK); localStorage.removeItem(ROLEK); } }catch(e){}
+}
+function isOwner(){ return ROLE==='owner'; }
+
+function saveLocal(){ try{ localStorage.setItem(KEY2, JSON.stringify(S)); }catch(e){} }
+function save(){
+  saveLocal();
+  if(MODE!=='shared'){ setStatus(); return; }
+  VER++; DIRTY=true; setStatus();
+  clearTimeout(save.t); save.t=setTimeout(push,400);
+}
+
+/* ---------- الشيت -> صفوف ---------- */
+function eqHasData(e){
+  if(!e) return false;
+  if(Object.keys(e.know||{}).length||Object.keys(e.shown||{}).length) return true;
+  var tp=e.topics||{}; if(Object.keys(tp).some(function(k){ return tp[k]; })) return true;
+  if((e.myParts||[]).length||(e.myTopics||[]).length||(e.faults||[]).length) return true;
+  if((e.stopped||'').trim()||(e.repNote||'').trim()) return true;
+  if((e.checks||[]).some(function(c){ return (c||'').trim(); })) return true;
+  return false;
+}
+function toRows(){
+  var out={};
+  Object.keys(S.eqs||{}).forEach(function(k){
+    var e=S.eqs[k]||{}; if(!eqHasData(e)) return;
+    out[PREF+'e:'+k]={id:PREF+'e:'+k,data:{eq:k,know:e.know||{},shown:e.shown||{},topics:e.topics||{},stopped:e.stopped||'',checks:e.checks||['','',''],repNote:e.repNote||''}};
+    (e.faults||[]).forEach(function(f){ var o={}; for(var x in f) o[x]=f[x]; o.eqk=k; out[PREF+'f:'+k+':'+f.id]={id:PREF+'f:'+k+':'+f.id,data:o}; });
+    (e.myParts||[]).forEach(function(p){ out[PREF+'p:'+k+':'+p.id]={id:PREF+'p:'+k+':'+p.id,data:{eq:k,id:p.id,name:p.name,fn:p.fn||''}}; });
+    (e.myTopics||[]).forEach(function(t){ out[PREF+'t:'+k+':'+t.id]={id:PREF+'t:'+k+':'+t.id,data:{eq:k,id:t.id,t:t.t}}; });
+  });
+  var tb=S.tomb||{}; for(var id in tb){ if(!out[id]) out[id]=tb[id]; }
+  return out;
+}
+function fromRows(list){
+  var core={},fa={},pa={},ta={},keys={},tomb={};
+  (list||[]).forEach(function(r){
+    var id=r.id||''; if(id.indexOf(PREF)!==0) return;
+    var d=r.data||{}; if(d.del){ tomb[id]={id:id,data:d}; return; }
+    var rest=id.slice(PREF.length), typ=rest.slice(0,1), body=rest.slice(2), k=body;
+    if(typ!=='e'){ var cut=body.lastIndexOf(':'); if(cut<1) return; k=body.slice(0,cut); }
+    if(!k) return;
+    if(typ==='e'){ core[k]=d; keys[k]=1; }
+    else if(typ==='f'){ var f2={}; for(var y in d) if(y!=='eqk') f2[y]=d[y]; (fa[k]=fa[k]||[]).push(f2); keys[k]=1; }
+    else if(typ==='p'){ (pa[k]=pa[k]||[]).push(d); keys[k]=1; }
+    else if(typ==='t'){ (ta[k]=ta[k]||[]).push(d); keys[k]=1; }
+  });
+  var eqs={};
+  Object.keys(keys).forEach(function(k){
+    var c=core[k]||{};
+    eqs[k]={ know:c.know||{}, shown:c.shown||{}, topics:c.topics||{}, stopped:c.stopped||'', checks:c.checks||['','',''], repNote:c.repNote||'',
+      faults:(fa[k]||[]).slice().sort(function(a,b){ return String(a.id).localeCompare(String(b.id)); }),
+      myParts:(pa[k]||[]), myTopics:(ta[k]||[]) };
+  });
+  return {eqs:eqs,tomb:tomb};
+}
+function cj(o){ if(Array.isArray(o)) return '['+o.map(cj).join(',')+']'; if(o&&typeof o==='object') return '{'+Object.keys(o).sort().map(function(k){ return JSON.stringify(k)+':'+cj(o[k]); }).join(',')+'}'; return JSON.stringify(o); }
+function snapOf(list){ var o={}; (list||[]).forEach(function(r){ if((r.id||'').indexOf(PREF)===0) o[r.id]=cj(r.data); }); return o; }
+
+function setStatus(){
+  var u=document.getElementById('upLocal'); if(u) u.style.display=(MODE!=='shared')?'block':'none';
+  var el=document.getElementById('syn'); if(!el) return;
+  if(MODE!=='shared'){ el.textContent='على التليفون بس'; el.className='pill off'; return; }
+  if(DIRTY){ el.textContent='بيتحفظ...'; el.className='pill wait'; return; }
+  if(!ONLINE){ el.textContent='مفيش اتصال'; el.className='pill off'; return; }
+  el.textContent='متزامن ✓'; el.className='pill ok';
+}
+function whoLabel(){ return isOwner()?'حسن · مسؤول':'هيثم · بيكتب'; }
+function setWho(){ var w=document.getElementById('who'); if(w) w.textContent=whoLabel();
+  var ab=document.getElementById('adminBox'); if(ab) ab.style.display=isOwner()?'block':'none'; }
+
+function push(){
+  if(!TOKEN||MODE!=='shared'||BUSY||!DIRTY) return;
+  BUSY=true; var v=VER, cur=toRows(), up=[];
+  for(var k in cur){ if(SNAP[k]!==cj(cur[k].data)) up.push({id:k,data:cur[k].data}); }
+  if(!up.length){ var sn0={}; for(var k0 in cur) sn0[k0]=cj(cur[k0].data); SNAP=sn0; DIRTY=false; BUSY=false; setStatus(); return; }
+  rpc('pump_put',{p_token:TOKEN,p_rows:up}).then(function(res){
+    if(res&&res.error){ BUSY=false; if(res.error==='auth'){ needLogin(); return; } ONLINE=false; setStatus(); setTimeout(push,8000); return; }
+    var sn={}; for(var k2 in cur) sn[k2]=cj(cur[k2].data); SNAP=sn; ONLINE=true;
+    if(VER===v) DIRTY=false;
+    BUSY=false; setStatus(); if(DIRTY) push();
+  }).catch(function(){ BUSY=false; ONLINE=false; setStatus(); setTimeout(push,8000); });
+}
+function pull(){
+  if(!TOKEN||MODE!=='shared'||BUSY||DIRTY) return Promise.resolve(false);
+  var v=VER;
+  return rpc('pump_get',{p_token:TOKEN}).then(function(res){
+    ONLINE=true;
+    if(!res||res.error){ if(res&&res.error==='auth'){ needLogin(); return false; } throw new Error('bad'); }
+    if(DIRTY||VER!==v||MODE!=='shared') return false;
+    if(res.role&&res.role!==ROLE){ ROLE=res.role; try{ localStorage.setItem(ROLEK,ROLE); }catch(e){} }
+    var list=res.rows||[];
+    var r=fromRows(list);
+    SNAP=snapOf(list); LOADED=true;
+    var changed = cj(r.eqs)!==cj(S.eqs) || cj(r.tomb)!==cj(S.tomb||{});
+    if(changed){ S.eqs=r.eqs; S.tomb=r.tomb; saveLocal(); renderAll(true); }
+    setStatus(); setWho();
+    return true;
+  }).catch(function(){ ONLINE=false; setStatus(); return false; });
+}
+setInterval(function(){ if(TOKEN&&MODE==='shared'&&!document.hidden){ if(DIRTY) push(); else pull(); } },10000);
+document.addEventListener('visibilitychange',function(){ if(!document.hidden&&TOKEN&&MODE==='shared'){ if(DIRTY) push(); else pull(); } });
+
+/* ---------- بوابة الدخول ---------- */
+function gateState(mode,msg){
+  document.getElementById('gSetup').classList.toggle('hidden',mode!=='setup');
+  document.getElementById('gLogin').classList.toggle('hidden',mode!=='login');
+  document.getElementById('gate').classList.add('on');
+  var e1=document.getElementById('lerr'), e2=document.getElementById('lerr2');
+  if(e1) e1.textContent=(mode==='setup')?(msg||''):'';
+  if(e2) e2.textContent=(mode==='login')?(msg||''):'';
+  setTimeout(function(){ try{ (mode==='setup'?document.getElementById('pw1'):document.getElementById('pw')).focus(); }catch(e){} },250);
+}
+function showGate(){ gateState('login',''); }
+function needLogin(){ setSession(null,null); MODE='local'; gateState('login','خلصت الجلسة. ادخل تاني بكلمة السر.'); }
+function doSetup(){
+  var a=document.getElementById('pw1').value||'', b=document.getElementById('pw2').value||'';
+  var le=document.getElementById('lerr'), btn=document.getElementById('setupBtn');
+  if(a.trim().length<6){ le.textContent='كلمة السر لازم 6 حروف أو أرقام على الأقل.'; return; }
+  if(a!==b){ le.textContent='الكلمتين مش زي بعض.'; return; }
+  le.textContent='...'; btn.disabled=true;
+  rpc('pump_setup',{p_passcode:a}).then(function(res){
+    btn.disabled=false;
+    if(!res||res.error==='exists'){ gateState('login','الشيت اتظبط قبل كده. ادخل بكلمة السر.'); return; }
+    if(res.error==='weak'){ le.textContent='كلمة السر قصيرة.'; return; }
+    if(res.error){ le.textContent='مفيش اتصال. جرب تاني.'; return; }
+    setSession(res.token,res.role); document.getElementById('pw1').value=''; document.getElementById('pw2').value=''; le.textContent='';
+    boot();
+  }).catch(function(){ btn.disabled=false; le.textContent='مفيش اتصال. جرب تاني.'; });
+}
+function doLogin(){
+  var p=document.getElementById('pw').value||'';
+  var le=document.getElementById('lerr2'), b=document.getElementById('loginBtn');
+  if(!p) return;
+  le.textContent='...'; b.disabled=true;
+  rpc('pump_login',{p_passcode:p}).then(function(res){
+    b.disabled=false;
+    if(!res||res.error){
+      var e=res&&res.error;
+      le.textContent = e==='locked' ? 'محاولات كتير. استنى ربع ساعة وجرب تاني.'
+        : e==='bad' ? 'كلمة السر غلط.'
+        : 'مفيش اتصال. جرب تاني.';
+      return;
+    }
+    setSession(res.token,res.role); document.getElementById('pw').value=''; le.textContent='';
+    boot();
+  }).catch(function(){ b.disabled=false; le.textContent='مفيش اتصال. جرب تاني.'; });
+}
+function logout(){
+  if(!confirm('تسجيل الخروج من التليفون ده؟')) return;
+  setSession(null,null); MODE='local'; SNAP={}; DIRTY=false; BUSY=false; setWho();
+  gateState('login','');
+}
+
+/* ---------- كلمة سر هيثم (لحسن بس) ---------- */
+function saveWriter(){
+  var inp=document.getElementById('wpw'), st=document.getElementById('wstat');
+  var p=(inp.value||'').trim();
+  if(!isOwner()) return;
+  if(p.length<6){ st.textContent='كلمة السر لازم 6 حروف أو أرقام على الأقل.'; return; }
+  st.textContent='...';
+  rpc('pump_set_writer',{p_token:TOKEN,p_passcode:p}).then(function(res){
+    if(res&&res.ok){ st.textContent='اتظبطت. ابعتها لهيثم وهو يدخل بيها.'; inp.value=''; }
+    else if(res&&res.error==='forbidden'){ st.textContent='ده لحسن بس.'; }
+    else if(res&&res.error==='weak'){ st.textContent='كلمة السر قصيرة.'; }
+    else if(res&&res.error==='auth'){ needLogin(); }
+    else { st.textContent='ماتحفظتش. جرب تاني.'; }
+  }).catch(function(){ st.textContent='مفيش اتصال. جرب تاني.'; });
+}
+
+/* ---------- نقل شيت التليفون للسيرفر ---------- */
+function localCounts(){
+  var n=0,f=0;
+  Object.keys(S.eqs||{}).forEach(function(k){ if(eqHasData(S.eqs[k])){ n++; f+=((S.eqs[k].faults||[]).length); } });
+  return {eq:n,fault:f};
+}
+function askMigrate(){
+  var c=localCounts();
+  document.getElementById('migTxt').innerHTML='الشيت اللي كتبته على التليفون لسه موجود: <b>'+c.eq+'</b> معدات فيها كتابة و<b>'+c.fault+'</b> عطل في السجل. ترفعه للسيرفر عشان يبقى مشترك مع هيثم؟';
+  document.getElementById('mig').classList.add('on');
+}
+function uploadAll(){
+  try{ if(!localStorage.getItem(BACKUPK)) localStorage.setItem(BACKUPK, JSON.stringify(S)); }catch(e){}
+  localStorage.setItem(MIGK,'1');
+  document.getElementById('mig').classList.remove('on');
+  MODE='shared'; SNAP={}; DIRTY=true; VER++; setStatus(); push();
+  renderAll(true);
+  toast('اترفع للسيرفر — بقى مشترك');
+  setTimeout(function(){ pull(); }, 1800);
+}
+function keepLocal(){
+  document.getElementById('mig').classList.remove('on');
+  MODE='local'; setStatus(); renderAll(true);
+  toast('الشيت على تليفونك. تقدر ترفعه في أي وقت من تحت');
+}
+
+/* ---------- الإقلاع ---------- */
+function tombRow(id,data){ S.tomb=S.tomb||{}; var o={}; for(var k in data) o[k]=data[k]; o.del=true; S.tomb[id]={id:id,data:o}; }
+function boot(){
+  if(!TOKEN){
+    rpc('pump_status').then(function(st){
+      if(st&&st.setup===false) gateState('setup','');
+      else gateState('login','');
+    }).catch(function(){ gateState('login',''); });
+    return;
+  }
+  document.getElementById('gate').classList.remove('on');
+  setWho();
+  var rb=document.getElementById('resetEq'); if(rb) rb.style.display=isOwner()?'':'none';
+  var shared = localStorage.getItem(MIGK)==='1';
+  var localData = Object.keys(S.eqs||{}).some(function(k){ return eqHasData(S.eqs[k]); });
+  if(!shared && localData){
+    MODE='local'; setStatus(); renderAll(true); askMigrate();
+    return;
+  }
+  MODE='shared'; setStatus(); renderAll(true);
+  pull().then(function(){ LOADED=true; setStatus(); setWho(); });
+}
+
+var UPBTN=document.getElementById('upLocal');
+if(UPBTN) UPBTN.onclick=function(){ if(confirm('ترفع الشيت اللي على التليفون للسيرفر دلوقتي؟ لو هيثم كتب في نفس المعدة، نسخة تليفونك هي اللي هتفضل.')) uploadAll(); };
+
 function eqData(){ if(!S.eqs[S.cur]) S.eqs[S.cur]=blankEq(); const e=S.eqs[S.cur]; ['myTopics','myParts'].forEach(k=>{if(!e[k])e[k]=[];}); return e; }
 function curInfo(){
   if(S.cur==='old') return {area:'', tag:'P-05', ar:'الشيت القديم', label:'الشيت القديم', old:true};
@@ -437,7 +762,7 @@ function renderMyParts(){
   E.myParts.forEach(p=>{
     const d=document.createElement('div'); d.className='fault';
     d.innerHTML='<button class="del">حذف</button><h4>'+esc(p.name)+'</h4><p>'+esc(p.fn||'')+'</p>';
-    d.querySelector('.del').onclick=()=>{ E.myParts=E.myParts.filter(x=>x.id!==p.id); save(); renderMyParts(); renderNav(); };
+    d.querySelector('.del').onclick=()=>{ tombRow(PREF+'p:'+S.cur+':'+p.id,{eq:S.cur,id:p.id}); E.myParts=E.myParts.filter(x=>x.id!==p.id); save(); renderMyParts(); renderNav(); };
     w.appendChild(d);
   });
 }
@@ -464,7 +789,7 @@ function renderTopics(){
     const b=row.querySelector('.icobtn');
     b.onclick=()=>{ E.topics[it.key]=!E.topics[it.key]; save(); b.classList.toggle('on',!!E.topics[it.key]); b.textContent=E.topics[it.key]?'فهمته':'لسه'; renderNav(); };
     const d=row.querySelector('.del');
-    if(d) d.onclick=()=>{ E.myTopics=E.myTopics.filter(x=>x.id!==it.mine); delete E.topics[it.key]; save(); renderTopics(); renderNav(); };
+    if(d) d.onclick=()=>{ tombRow(PREF+'t:'+S.cur+':'+it.mine,{eq:S.cur,id:it.mine}); E.myTopics=E.myTopics.filter(x=>x.id!==it.mine); delete E.topics[it.key]; save(); renderTopics(); renderNav(); };
     w.appendChild(row);
   });
 }
@@ -507,7 +832,7 @@ function renderFaults(){
     const d=document.createElement('div'); d.className='fault';
     const ps=[]; if(f.problem) ps.push('العطل: '+f.problem); if(f.cause) ps.push('السبب: '+f.cause); if(f.action) ps.push('اللي اتعمل: '+f.action);
     d.innerHTML='<button class="del">حذف</button><h4>'+esc((f.eq?f.eq+' · ':'')+f.date)+'</h4><p>'+esc(ps.join('\n'))+'</p>';
-    d.querySelector('.del').onclick=()=>{ E.faults=E.faults.filter(x=>x.id!==f.id); save(); renderFaults(); renderNav(); };
+    d.querySelector('.del').onclick=()=>{ tombRow(PREF+'f:'+S.cur+':'+f.id,{eqk:S.cur,id:f.id}); E.faults=E.faults.filter(x=>x.id!==f.id); save(); renderFaults(); renderNav(); };
     w.appendChild(d);
   });
 }
@@ -591,8 +916,14 @@ $('hideAll').onclick=()=>{
   $('hideAll').textContent=anyShown?'اعرض كل الوظايف':'اخفي كل الوظايف';
 };
 $('resetEq').onclick=()=>{
+  if(!isOwner()){ toast('المسح مسموح لحسن بس'); return; }
   if(!confirm('هيتمسح اللي كتبته في '+curInfo().label+' بس. متأكد؟')) return;
-  S.eqs[S.cur]=blankEq(); save(); renderAll(); toast('اتصفّر');
+  const E0=eqData(), k0=S.cur;
+  tombRow(PREF+'e:'+k0,{eq:k0});
+  (E0.faults||[]).forEach(f=>tombRow(PREF+'f:'+k0+':'+f.id,{eq:k0,id:f.id}));
+  (E0.myParts||[]).forEach(p=>tombRow(PREF+'p:'+k0+':'+p.id,{eq:k0,id:p.id}));
+  (E0.myTopics||[]).forEach(t=>tombRow(PREF+'t:'+k0+':'+t.id,{eq:k0,id:t.id}));
+  S.eqs[k0]=blankEq(); save(); renderAll(); toast('اتصفّر');
 };
 $('fDate').value=new Date().toISOString().slice(0,10);
 
@@ -610,9 +941,8 @@ function renderReport(){
 }
 $('repNote').addEventListener('input',()=>{ eqData().repNote=$('repNote').value; save(); });
 
-function renderAll(){ renderNav(); renderHead(); renderParts(); renderTopics(); renderLinks(); renderInputs(); renderFaults(); renderReport(); paintTimer(); window.scrollTo(0,0); }
-renderAll();
-save();
+function renderAll(keepScroll){ renderNav(); renderHead(); renderParts(); renderTopics(); renderLinks(); renderInputs(); renderFaults(); renderReport(); paintTimer(); setStatus(); setWho(); if(!keepScroll) window.scrollTo(0,0); }
+boot();
 </script>
 </body>
 </html>
